@@ -109,7 +109,10 @@ extern "C" int main(void)
         }
 
         build_path(path, sizeof path, argv[0]);
-        long pid = spawn(path);
+
+        argv[0] = path;
+
+        long pid = spawnv(path, argv);
         if (pid < 0) {
             printf("tide: not found: %s\n", path);
             continue;
